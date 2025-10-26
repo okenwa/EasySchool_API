@@ -1,0 +1,31 @@
+import { TenantBaseEntity } from '../../common/entities/tenant-base.entity';
+import { BookCopy } from './book-copy.entity';
+import { BookCategory } from '../enums/book-category.enum';
+import { BookStatus } from '../enums/book-status.enum';
+export declare class Book extends TenantBaseEntity {
+    title: string;
+    subtitle: string;
+    author: string;
+    isbn: string;
+    publisher: string;
+    publicationDate: Date;
+    edition: number;
+    language: string;
+    category: BookCategory;
+    description: string;
+    summary: string;
+    coverImage: string;
+    totalPages: number;
+    price: number;
+    status: BookStatus;
+    tags: string[];
+    subjects: string[];
+    totalCopies: number;
+    availableCopies: number;
+    borrowedCopies: number;
+    reservedCopies: number;
+    loanPeriod: number;
+    finePerDay: number;
+    additionalInfo: Record<string, any>;
+    copies: BookCopy[];
+}

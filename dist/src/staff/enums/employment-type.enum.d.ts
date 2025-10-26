@@ -1,0 +1,8 @@
+export declare enum EmploymentType {
+    FULL_TIME = "full_time",
+    PART_TIME = "part_time",
+    CONTRACT = "contract",
+    INTERN = "intern",
+    VOLUNTEER = "volunteer",
+    CONSULTANT = "consultant"
+}

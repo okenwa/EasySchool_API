@@ -1,0 +1,85 @@
+import { Repository } from 'typeorm';
+import { FeeStructure } from './entities/fee-structure.entity';
+import { FeeComponent } from './entities/fee-component.entity';
+import { StudentFee } from './entities/student-fee.entity';
+import { Payment } from './entities/payment.entity';
+import { CreateFeeStructureDto } from './dto/create-fee-structure.dto';
+import { UpdateFeeStructureDto } from './dto/update-fee-structure.dto';
+import { CreateFeeComponentDto } from './dto/create-fee-component.dto';
+import { UpdateFeeComponentDto } from './dto/update-fee-component.dto';
+import { CreateStudentFeeDto } from './dto/create-student-fee.dto';
+import { UpdateStudentFeeDto } from './dto/update-student-fee.dto';
+import { CreatePaymentDto } from './dto/create-payment.dto';
+import { UpdatePaymentDto } from './dto/update-payment.dto';
+import { FeeStatus } from './enums/fee-status.enum';
+import { PaymentStatus } from './enums/payment-status.enum';
+export declare class FinanceService {
+    private feeStructureRepository;
+    private feeComponentRepository;
+    private studentFeeRepository;
+    private paymentRepository;
+    constructor(feeStructureRepository: Repository<FeeStructure>, feeComponentRepository: Repository<FeeComponent>, studentFeeRepository: Repository<StudentFee>, paymentRepository: Repository<Payment>);
+    createFeeStructure(createDto: CreateFeeStructureDto): Promise<FeeStructure>;
+    findAllFeeStructures(filters?: {
+        tenantId?: string;
+        schoolId?: string;
+        academicYearId?: string;
+        classId?: string;
+        isActive?: boolean;
+    }): Promise<FeeStructure[]>;
+    findOneFeeStructure(id: string): Promise<FeeStructure>;
+    updateFeeStructure(id: string, updateDto: UpdateFeeStructureDto): Promise<FeeStructure>;
+    removeFeeStructure(id: string): Promise<void>;
+    getFeeStructureTotal(id: string): Promise<number>;
+    createFeeComponent(createDto: CreateFeeComponentDto): Promise<FeeComponent>;
+    findAllFeeComponents(filters?: {
+        tenantId?: string;
+        schoolId?: string;
+        feeStructureId?: string;
+        type?: string;
+        isMandatory?: boolean;
+    }): Promise<FeeComponent[]>;
+    findOneFeeComponent(id: string): Promise<FeeComponent>;
+    findComponentsByFeeStructure(feeStructureId: string): Promise<FeeComponent[]>;
+    updateFeeComponent(id: string, updateDto: UpdateFeeComponentDto): Promise<FeeComponent>;
+    removeFeeComponent(id: string): Promise<void>;
+    createStudentFee(createDto: CreateStudentFeeDto): Promise<StudentFee>;
+    findAllStudentFees(filters?: {
+        tenantId?: string;
+        schoolId?: string;
+        studentId?: string;
+        feeStructureId?: string;
+        status?: FeeStatus;
+    }): Promise<StudentFee[]>;
+    findOneStudentFee(id: string): Promise<StudentFee>;
+    findStudentFeesByStudent(studentId: string): Promise<StudentFee[]>;
+    updateStudentFee(id: string, updateDto: UpdateStudentFeeDto): Promise<StudentFee>;
+    applyDiscount(id: string, discountAmount: number, reason: string, approvedBy: string): Promise<StudentFee>;
+    applyWaiver(id: string, waiverAmount: number, reason: string, approvedBy: string): Promise<StudentFee>;
+    markAsOverdue(id: string): Promise<StudentFee>;
+    createPayment(createDto: CreatePaymentDto): Promise<Payment>;
+    findAllPayments(filters?: {
+        tenantId?: string;
+        schoolId?: string;
+        studentId?: string;
+        studentFeeId?: string;
+        status?: PaymentStatus;
+        method?: string;
+    }): Promise<Payment[]>;
+    findOnePayment(id: string): Promise<Payment>;
+    findPaymentsByStudent(studentId: string): Promise<Payment[]>;
+    findPaymentsByStudentFee(studentFeeId: string): Promise<Payment[]>;
+    updatePayment(id: string, updateDto: UpdatePaymentDto): Promise<Payment>;
+    processPayment(id: string, successful: boolean, failureReason?: string): Promise<Payment>;
+    refundPayment(id: string, refundAmount: number, reason: string): Promise<Payment>;
+    private updateStudentFeeAfterPayment;
+    private generateInstallmentSchedule;
+    private generateReceiptNumber;
+    getFinancialSummary(schoolId: string, academicYearId?: string): Promise<{
+        totalCollected: number;
+        totalPending: number;
+        totalOverdue: number;
+        totalWaivers: number;
+        totalDiscounts: number;
+    }>;
+}

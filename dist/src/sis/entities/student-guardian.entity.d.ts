@@ -1,0 +1,40 @@
+import { TenantBaseEntity } from '../../common/entities/tenant-base.entity';
+import { Student } from './student.entity';
+import { User } from '../../auth/entities/user.entity';
+import { GuardianType } from '../enums/guardian-type.enum';
+import { Relationship } from '../enums/relationship.enum';
+export declare class StudentGuardian extends TenantBaseEntity {
+    studentId: string;
+    userId: string;
+    firstName: string;
+    lastName: string;
+    middleName: string;
+    email: string;
+    phoneNumber: string;
+    alternatePhone: string;
+    type: GuardianType;
+    relationship: Relationship;
+    occupation: string;
+    workplace: string;
+    workAddress: string;
+    workPhone: string;
+    address: string;
+    city: string;
+    state: string;
+    country: string;
+    postalCode: string;
+    isEmergencyContact: boolean;
+    isAuthorizedPickup: boolean;
+    canReceiveCommunications: boolean;
+    preferences: {
+        communicationMethod?: string;
+        language?: string;
+        receiveSMS?: boolean;
+        receiveEmail?: boolean;
+        receiveWhatsApp?: boolean;
+    };
+    monthlyIncome: number;
+    additionalInfo: Record<string, any>;
+    student: Student;
+    user: User;
+}

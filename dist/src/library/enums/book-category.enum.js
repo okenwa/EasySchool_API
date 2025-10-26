@@ -1,0 +1,35 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.BookCategory = void 0;
+var BookCategory;
+(function (BookCategory) {
+    BookCategory["FICTION"] = "fiction";
+    BookCategory["NON_FICTION"] = "non_fiction";
+    BookCategory["TEXTBOOK"] = "textbook";
+    BookCategory["REFERENCE"] = "reference";
+    BookCategory["BIOGRAPHY"] = "biography";
+    BookCategory["AUTOBIOGRAPHY"] = "autobiography";
+    BookCategory["HISTORY"] = "history";
+    BookCategory["SCIENCE"] = "science";
+    BookCategory["TECHNOLOGY"] = "technology";
+    BookCategory["ARTS"] = "arts";
+    BookCategory["LITERATURE"] = "literature";
+    BookCategory["POETRY"] = "poetry";
+    BookCategory["DRAMA"] = "drama";
+    BookCategory["RELIGION"] = "religion";
+    BookCategory["PHILOSOPHY"] = "philosophy";
+    BookCategory["PSYCHOLOGY"] = "psychology";
+    BookCategory["BUSINESS"] = "business";
+    BookCategory["HEALTH"] = "health";
+    BookCategory["COOKING"] = "cooking";
+    BookCategory["TRAVEL"] = "travel";
+    BookCategory["SPORTS"] = "sports";
+    BookCategory["CHILDREN"] = "children";
+    BookCategory["YOUNG_ADULT"] = "young_adult";
+    BookCategory["COMICS"] = "comics";
+    BookCategory["MAGAZINE"] = "magazine";
+    BookCategory["NEWSPAPER"] = "newspaper";
+    BookCategory["JOURNAL"] = "journal";
+    BookCategory["GENERAL"] = "general";
+})(BookCategory || (exports.BookCategory = BookCategory = {}));
+//# sourceMappingURL=book-category.enum.js.map

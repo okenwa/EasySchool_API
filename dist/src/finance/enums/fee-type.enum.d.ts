@@ -1,0 +1,19 @@
+export declare enum FeeType {
+    TUITION = "tuition",
+    ADMISSION = "admission",
+    EXAM = "exam",
+    LIBRARY = "library",
+    LABORATORY = "laboratory",
+    SPORTS = "sports",
+    TRANSPORT = "transport",
+    HOSTEL = "hostel",
+    MEAL = "meal",
+    UNIFORM = "uniform",
+    BOOKS = "books",
+    DEVELOPMENT = "development",
+    SECURITY = "security",
+    MAINTENANCE = "maintenance",
+    ACTIVITY = "activity",
+    CULTURAL = "cultural",
+    OTHER = "other"
+}

@@ -1,0 +1,8 @@
+export declare enum RoomType {
+    SINGLE = "single",
+    DOUBLE = "double",
+    TRIPLE = "triple",
+    QUAD = "quad",
+    DORMITORY = "dormitory",
+    SUITE = "suite"
+}

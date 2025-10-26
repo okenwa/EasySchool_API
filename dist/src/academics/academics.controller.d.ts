@@ -1,0 +1,54 @@
+import { AcademicsService } from './academics.service';
+import { CreateAcademicYearDto } from './dto/create-academic-year.dto';
+import { UpdateAcademicYearDto } from './dto/update-academic-year.dto';
+import { CreateClassDto } from './dto/create-class.dto';
+import { UpdateClassDto } from './dto/update-class.dto';
+import { CreateClassSectionDto } from './dto/create-class-section.dto';
+import { UpdateClassSectionDto } from './dto/update-class-section.dto';
+import { CreateSubjectDto } from './dto/create-subject.dto';
+import { UpdateSubjectDto } from './dto/update-subject.dto';
+export declare class AcademicsController {
+    private readonly academicsService;
+    constructor(academicsService: AcademicsService);
+    createAcademicYear(createDto: CreateAcademicYearDto): Promise<import("./entities/academic-year.entity").AcademicYear>;
+    findAllAcademicYears(tenantId?: string, schoolId?: string, isCurrent?: string, isActive?: string): Promise<import("./entities/academic-year.entity").AcademicYear[]>;
+    findOneAcademicYear(id: string): Promise<import("./entities/academic-year.entity").AcademicYear>;
+    getCurrentAcademicYear(schoolId: string): Promise<import("./entities/academic-year.entity").AcademicYear | null>;
+    updateAcademicYear(id: string, updateDto: UpdateAcademicYearDto): Promise<import("./entities/academic-year.entity").AcademicYear>;
+    removeAcademicYear(id: string): Promise<void>;
+    setCurrentAcademicYear(id: string): Promise<import("./entities/academic-year.entity").AcademicYear>;
+    getAcademicYearStatistics(id: string): Promise<{
+        totalClasses: number;
+        totalSections: number;
+        totalSubjects: number;
+        totalStudents: number;
+    }>;
+    createClass(createDto: CreateClassDto): Promise<import("./entities/class.entity").Class>;
+    findAllClasses(tenantId?: string, schoolId?: string, academicYearId?: string, isActive?: string, search?: string): Promise<import("./entities/class.entity").Class[]>;
+    findOneClass(id: string): Promise<import("./entities/class.entity").Class>;
+    findClassesByAcademicYear(academicYearId: string): Promise<import("./entities/class.entity").Class[]>;
+    updateClass(id: string, updateDto: UpdateClassDto): Promise<import("./entities/class.entity").Class>;
+    removeClass(id: string): Promise<void>;
+    toggleClassStatus(id: string, isActive: boolean): Promise<import("./entities/class.entity").Class>;
+    getClassStatistics(id: string): Promise<{
+        totalSections: number;
+        totalSubjects: number;
+        totalStudents: number;
+        maxStudents: number;
+        availableSeats: number;
+    }>;
+    createClassSection(createDto: CreateClassSectionDto): Promise<import("./entities/class-section.entity").ClassSection>;
+    findAllClassSections(tenantId?: string, schoolId?: string, classId?: string, isActive?: string): Promise<import("./entities/class-section.entity").ClassSection[]>;
+    findOneClassSection(id: string): Promise<import("./entities/class-section.entity").ClassSection>;
+    findSectionsByClass(classId: string): Promise<import("./entities/class-section.entity").ClassSection[]>;
+    updateClassSection(id: string, updateDto: UpdateClassSectionDto): Promise<import("./entities/class-section.entity").ClassSection>;
+    removeClassSection(id: string): Promise<void>;
+    toggleClassSectionStatus(id: string, isActive: boolean): Promise<import("./entities/class-section.entity").ClassSection>;
+    createSubject(createDto: CreateSubjectDto): Promise<import("./entities/subject.entity").Subject>;
+    findAllSubjects(tenantId?: string, schoolId?: string, classId?: string, type?: string, category?: string, isActive?: string, search?: string): Promise<import("./entities/subject.entity").Subject[]>;
+    findOneSubject(id: string): Promise<import("./entities/subject.entity").Subject>;
+    findSubjectsByClass(classId: string): Promise<import("./entities/subject.entity").Subject[]>;
+    updateSubject(id: string, updateDto: UpdateSubjectDto): Promise<import("./entities/subject.entity").Subject>;
+    removeSubject(id: string): Promise<void>;
+    toggleSubjectStatus(id: string, isActive: boolean): Promise<import("./entities/subject.entity").Subject>;
+}
